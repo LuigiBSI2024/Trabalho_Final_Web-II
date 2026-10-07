@@ -1,0 +1,21 @@
+1. O Funcionário
+    1.1. Não é permitido criar agendas quando o Funcionário está associado ao mesmo horário.
+    1.2. Cada Funcionário proverá uma série ou menos serviços, estando vinculado com 1 ao menos.
+    1.3. Cada Funcionário tem o sistema para 'bater ponto', identificados como horario_iniciado e horario_finalizado.
+    1.4. O campo especialidade precisa ser preenchido, pois guarda a informação das preferências de serviço ou capacidades.
+
+2. A Agenda
+    2.1. A Agenda é um item obrigatório, pois é por meio dela que o trabalho diário será consultado.
+    2.2. A coluna status é um enum, contendo as opções: "1. Em trabalho", "2. Cancelada (selecionada quando atrasos de mais de 20 minutos ocorrerem)", "3. Concluída" e "4. Atrasada (selecionada automaticamente pelo sistema)".
+    2.3. O campo descricao contém detalhes extras, como consumo de produtos pelo cliente, observações ou preferÊncias do cliente.
+    2.4. O valor total será a soma do serviço e produtos consumidos pelo cliente (se houver).
+
+3. O Servico
+    3.1. O desconto pode ser nulo para um serviço ou aplicado à toda cadeia do mesmo id.
+    3.2. Servico deve retornar somente um do mesmo nome, sendo registrado com letras minúsculas.
+    3.3. A coluna nome de servico deve remover valores nulos e caracteres inválidos (espaços, acentos e símbolos), o trim() deve ser capaz de tratar o dado antes da armazenagem.
+    3.4. A pesquisa por um servico deve permitir dados parciais (procurando qualquer incidências das letras conforme a ordem pesquisada).
+
+4. Geral
+    4.1. A pesquisa parcial deve ser válida para qualquer cenário, permitindo o retorno de resultados que podem atender ou não o solicitado.
+    4.2. Somente o Administrador têm permissões para visualizar todas as Agendas.
