@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Servico {
+  id Int @id @default( autoincrement() )
+  nome String
+  preco Decimal
+  desconto Decimal?
+  funcionarios Funcionario[]
+  agendas Agenda[]
+}
+
+model Funcionario {
+  id Int @id @default( autoincrement() )
+  nome String
+  especialidade String
+  horario_iniciado DateTime
+  horario_finalizado DateTime
+  servicos Servico[]
+  agenda Agenda[]
+}
+
+model Administrador {
+  id Int @id @default( autoincrement() )
+  nome String @unique
+  nome_estabelecimento String @unique
+  senha String
+}
+
+model Cliente {
+  id Int @id @default( autoincrement() )
+  nome String
+  telefone String 
+  agenda Agenda[]
+}
+
+enum StatusAgenda {
+  Em_Trabalho
+  Cancelada
+  Concluida
+  Atrasada
+}
+
+model Agenda {
+  id Int @id @default( autoincrement() )
+  cliente_fk Int
+  cliente Cliente @relation(fields: [cliente_fk], references: [id])
+  funcionario_fk Int
+  funcionario Funcionario @relation(fields: [funcionario_fk], references: [id])
+  data_horario DateTime
+  valor_total Decimal
+  status StatusAgenda
+  descricao String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  servicos Servico[]
+}
