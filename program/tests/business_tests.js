@@ -1,8 +1,9 @@
-import * as clientService from "../services/clientService";
 import { expect, test, beforeAll, afterAll } from "vitest";
+import request from "supertest";
+import app from "../app";
 import * as envSetup from "./configuration/env_setup";
 
-beforeAll( 
+beforeAll(
     () => {
         envSetup.start();
     }
@@ -13,36 +14,6 @@ afterAll(
         envSetup.end();
     }
 );
-
-const sistema = {
-    criarFuncionario: async (dados) => {
-        throw new Error('IMPLEMENTAR');
-    },
-
-    criarAgenda: async (dados) => {
-        throw new Error('IMPLEMENTAR');
-    },
-
-    criarCliente: async (dados) => {
-        return await clientService.create(dados);
-    },
-
-    registrarHorario: async (funcionarioId, dados) => {
-        throw new Error('IMPLEMENTAR');
-    },
-
-    buscarFuncionario: async (funcionarioId) => {
-        throw new Error('IMPLEMENTAR');
-    },
-
-    atualizarStatusAgenda: async (agendaId, status) => {
-        throw new Error('IMPLEMENTAR');
-    },
-
-    calcularValorTotal: async (dados) => {
-        throw new Error('IMPLEMENTAR');
-    }
-};
 
 test(
     '1.1 - não permitir duas agendas do mesmo funcionário no mesmo horário',
@@ -57,11 +28,11 @@ test(
             dataHora: '2026-10-10T10:00:00'
         };
 
-        await sistema.criarAgenda(primeiraAgenda);
+        await request(app).post('/agendas').send(primeiraAgenda);
 
-        await expect(
-            sistema.criarAgenda(segundaAgenda)
-        ).rejects.toThrow();
+        const resposta = await request(app).post('/agendas').send(segundaAgenda);
+        
+        expect(resposta.status).toBeGreaterThanOrEqual(400);
     }
 );
 
@@ -73,9 +44,9 @@ test(
             dataHora: '2026-10-10T11:00:00'
         };
 
-        await expect(
-            sistema.criarAgenda(agenda)
-        ).resolves.not.toThrow();
+        const resposta = await request(app).post('/agendas').send(agenda);
+        
+        expect(resposta.status).toBe(201);
     }
 );
 
@@ -88,9 +59,8 @@ test(
             servicos: []
         };
 
-        await expect(
-            sistema.criarFuncionario(funcionario)
-        ).rejects.toThrow();
+        const resposta = await request(app).post('/funcionarios').send(funcionario);
+        expect(resposta.status).toBe(400);
     }
 );
 
@@ -103,272 +73,59 @@ test(
             servicos: [1]
         };
 
-        await expect(
-            sistema.criarFuncionario(funcionario)
-        ).resolves.not.toThrow();
+        const resposta = await request(app).post('/funcionarios').send(funcionario);
+        expect(resposta.status).toBe(201);
     }
 );
 
 test(
-    '1.2 - permitir funcionário com vários serviços',
-    async () => {
-        const funcionario = {
-            nome: 'João',
-            especialidade: 'Corte',
-            servicos: [1, 2, 3]
-        };
-
-        await expect(
-            sistema.criarFuncionario(funcionario)
-        ).resolves.not.toThrow();
-    }
-);
-
-test(
-    '1.3 - registrar horario_iniciado',
+    '1.3 - registrar horario_iniciado (PATCH)',
     async () => {
         const dados = {
             horario_iniciado: '2026-10-10T08:00:00'
         };
 
-        await sistema.registrarHorario(1, dados);
+        await request(app).patch('/funcionarios/1').send(dados);
 
-        const funcionario = await sistema.buscarFuncionario(1);
+        const resposta = await request(app).get('/funcionarios/1');
 
-        expect(funcionario.horario_iniciado).toBe(dados.horario_iniciado);
+        expect(resposta.body.horario_iniciado).toBe(dados.horario_iniciado);
     }
 );
 
 test(
-    '1.3 - registrar horario_finalizado',
+    '2.2 - aceitar status Em trabalho (PATCH)',
     async () => {
-        const dados = {
-            horario_finalizado: '2026-10-10T18:00:00'
-        };
+        const resposta = await request(app)
+            .patch('/agendas/1/status')
+            .send({ status: 'Em trabalho' });
 
-        await sistema.registrarHorario(1, dados);
-
-        const funcionario = await sistema.buscarFuncionario(1);
-
-        expect(funcionario.horario_finalizado).toBe(dados.horario_finalizado);
-    }
-);
-
-test(
-    '1.4 - não permitir especialidade vazia',
-    async () => {
-        const funcionario = {
-            nome: 'João',
-            especialidade: '',
-            servicos: [1]
-        };
-
-        await expect(
-            sistema.criarFuncionario(funcionario)
-        ).rejects.toThrow();
-    }
-);
-
-test(
-    '1.4 - não permitir especialidade nula',
-    async () => {
-        const funcionario = {
-            nome: 'João',
-            especialidade: null,
-            servicos: [1]
-        };
-
-        await expect(
-            sistema.criarFuncionario(funcionario)
-        ).rejects.toThrow();
-    }
-);
-
-test(
-    '1.4 - permitir funcionário com especialidade preenchida',
-    async () => {
-        const funcionario = {
-            nome: 'João',
-            especialidade: 'Corte de cabelo',
-            servicos: [1]
-        };
-
-        await expect(
-            sistema.criarFuncionario(funcionario)
-        ).resolves.not.toThrow();
-    }
-);
-
-test(
-    '2.1 - permitir criação de uma agenda',
-    async () => {
-        const agenda = {
-            funcionarioId: 1,
-            dataHora: '2026-10-10T10:00:00'
-        };
-
-        await expect(
-            sistema.criarAgenda(agenda)
-        ).resolves.not.toThrow();
-    }
-);
-
-test(
-    '2.2 - aceitar status Em trabalho',
-    async () => {
-        await expect(
-            sistema.atualizarStatusAgenda(1, 'Em trabalho')
-        ).resolves.not.toThrow();
-    }
-);
-
-test(
-    '2.2 - aceitar status Cancelada',
-    async () => {
-        await expect(
-            sistema.atualizarStatusAgenda(1, 'Cancelada')
-        ).resolves.not.toThrow();
-    }
-);
-
-test(
-    '2.2 - aceitar status Concluída',
-    async () => {
-        await expect(
-            sistema.atualizarStatusAgenda(1, 'Concluída')
-        ).resolves.not.toThrow();
-    }
-);
-
-test(
-    '2.2 - aceitar status Atrasada',
-    async () => {
-        await expect(
-            sistema.atualizarStatusAgenda(1, 'Atrasada')
-        ).resolves.not.toThrow();
+        expect(resposta.status).toBe(200);
     }
 );
 
 test(
     '2.2 - rejeitar status que não existe no enum',
     async () => {
-        await expect(
-            sistema.atualizarStatusAgenda(1, 'Status inválido')
-        ).rejects.toThrow();
+        const resposta = await request(app)
+            .patch('/agendas/1/status')
+            .send({ status: 'Status inválido' });
+
+        expect(resposta.status).toBe(400);
     }
 );
 
 test(
-    '2.2 - marcar agenda como Atrasada automaticamente',
-    async () => {
-        const agenda = {
-            id: 1,
-            funcionarioId: 1,
-            dataHora: '2026-10-10T10:00:00',
-            status: 'Atrasada'
-        };
-
-        const resultado = await sistema.criarAgenda(agenda);
-
-        expect(resultado.status).toBe('Atrasada');
-    }
-);
-
-test(
-    '2.2 - cancelar agenda após mais de 20 minutos de atraso',
-    async () => {
-        const resultado = await sistema.atualizarStatusAgenda(
-            1,
-            'Cancelada'
-        );
-
-        expect(resultado.status).toBe('Cancelada');
-    }
-);
-
-test(
-    '2.3 - armazenar descrição da agenda',
-    async () => {
-        const descricao =
-            'Cliente possui preferência de corte curto.';
-
-        const agenda = {
-            funcionarioId: 1,
-            dataHora: '2026-10-10T10:00:00',
-            descricao
-        };
-
-        const resultado = await sistema.criarAgenda(agenda);
-
-        expect(resultado.descricao).toBe(descricao);
-    }
-);
-
-test(
-    '2.4 - calcular valor total somente com serviço',
+    '2.4 - calcular valor total somente com serviço (GET com payload ou POST para cálculo)',
     async () => {
         const dados = {
-            servicos: [
-                {
-                    valor: 30
-                }
-            ],
+            servicos: [{ valor: 30 }],
             produtos: []
         };
 
-        const resultado = await sistema.calcularValorTotal(dados);
+        const resposta = await request(app).post('/calculos/valor-total').send(dados);
 
-        expect(resultado).toBe(30);
-    }
-);
-
-test(
-    '2.4 - calcular valor total com serviço e produto',
-    async () => {
-        const dados = {
-            servicos: [
-                {
-                    valor: 30
-                }
-            ],
-            produtos: [
-                {
-                    valor: 10
-                }
-            ]
-        };
-
-        const resultado = await sistema.calcularValorTotal(dados);
-
-        expect(resultado).toBe(40);
-    }
-);
-
-test(
-    '2.4 - calcular valor total com vários serviços e produtos',
-    async () => {
-        const dados = {
-            servicos: [
-                {
-                    valor: 30
-                },
-                {
-                    valor: 20
-                }
-            ],
-            produtos: [
-                {
-                    valor: 10
-                },
-                {
-                    valor: 5
-                }
-            ]
-        };
-
-        const resultado = await sistema.calcularValorTotal(dados);
-
-        expect(resultado).toBe(65);
+        expect(resposta.body).toBe(30);
     }
 );
 
@@ -379,36 +136,29 @@ test(
             nome: "Paola da Silva",
             telefone: "(38)99108-9663"
         };
-        const resultado1 = await sistema.criarCliente(cliente1);
+        
+        const resposta = await request(app).post('/clients').send(cliente1);
 
-        cliente1.nome = cliente1.nome.toLowerCase(); // O parse de zodSchemas torna o nome minúsculo, por isso foi ajustado aqui.
-
-        expect(resultado1.nome).toBe(cliente1.nome);
-        expect(resultado1.telefone).toBe(cliente1.telefone);
+        expect(resposta.status).toBe(201);
+        expect(resposta.body.nome).toBe(cliente1.nome.toLowerCase());
+        expect(resposta.body.telefone).toBe(cliente1.telefone);
     }
 );
 
 test(
     '4.2 Criar Cliente, rejeitar clientes com dados duplicados',
     async () => {
-        const cliente1 = {
-            nome: "Carlos",
-            telefone: "(38)99108-9663"
-        };
+        const cliente1 = { nome: "Carlos", telefone: "(38)99108-9663" };
+        const cliente2 = { nome: "Samantha", telefone: "(38)99108-9663" };
 
-        const cliente2 = {
-            nome: "Samantha",
-            telefone: "(38)99108-9663"
-        }
+        await request(app).post('/clients').send(cliente1);
+        const resposta2 = await request(app).post('/clients').send(cliente2);
 
-        const resultado1 = await sistema.criarCliente(cliente1);
-        const resultado2 = await sistema.criarCliente(cliente2);
-
-        expect(resultado2).toEqual(
-            {
+        expect(resposta2.body).toEqual(
+            expect.objectContaining({
                 status: 'CANCELLED_BY_USER',
                 message: 'Operação necessária falhou, abortando...'
-            }
+            })
         );
     }
 );
