@@ -9,3 +9,7 @@ tests.env
 /.claude
 /.windsurf
 /node_modules
+
+/generated/prisma
+# Vitest reports and artifacts
+.vitest/

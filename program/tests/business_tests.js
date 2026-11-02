@@ -1,5 +1,18 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import * as clientService from "../services/clientService";
+import { expect, test, beforeAll, afterAll } from "vitest";
+import * as envSetup from "./configuration/env_setup";
+
+beforeAll( 
+    () => {
+        envSetup.start();
+    }
+);
+
+afterAll(
+    () => {
+        envSetup.end();
+    }
+);
 
 const sistema = {
     criarFuncionario: async (dados) => {
@@ -8,6 +21,10 @@ const sistema = {
 
     criarAgenda: async (dados) => {
         throw new Error('IMPLEMENTAR');
+    },
+
+    criarCliente: async (dados) => {
+        return await clientService.create(dados);
     },
 
     registrarHorario: async (funcionarioId, dados) => {
@@ -42,9 +59,9 @@ test(
 
         await sistema.criarAgenda(primeiraAgenda);
 
-        await assert.rejects(
-            () => sistema.criarAgenda(segundaAgenda)
-        );
+        await expect(
+            sistema.criarAgenda(segundaAgenda)
+        ).rejects.toThrow();
     }
 );
 
@@ -56,9 +73,9 @@ test(
             dataHora: '2026-10-10T11:00:00'
         };
 
-        await assert.doesNotReject(
-            () => sistema.criarAgenda(agenda)
-        );
+        await expect(
+            sistema.criarAgenda(agenda)
+        ).resolves.not.toThrow();
     }
 );
 
@@ -71,9 +88,9 @@ test(
             servicos: []
         };
 
-        await assert.rejects(
-            () => sistema.criarFuncionario(funcionario)
-        );
+        await expect(
+            sistema.criarFuncionario(funcionario)
+        ).rejects.toThrow();
     }
 );
 
@@ -86,9 +103,9 @@ test(
             servicos: [1]
         };
 
-        await assert.doesNotReject(
-            () => sistema.criarFuncionario(funcionario)
-        );
+        await expect(
+            sistema.criarFuncionario(funcionario)
+        ).resolves.not.toThrow();
     }
 );
 
@@ -101,9 +118,9 @@ test(
             servicos: [1, 2, 3]
         };
 
-        await assert.doesNotReject(
-            () => sistema.criarFuncionario(funcionario)
-        );
+        await expect(
+            sistema.criarFuncionario(funcionario)
+        ).resolves.not.toThrow();
     }
 );
 
@@ -118,10 +135,7 @@ test(
 
         const funcionario = await sistema.buscarFuncionario(1);
 
-        assert.equal(
-            funcionario.horario_iniciado,
-            dados.horario_iniciado
-        );
+        expect(funcionario.horario_iniciado).toBe(dados.horario_iniciado);
     }
 );
 
@@ -136,10 +150,7 @@ test(
 
         const funcionario = await sistema.buscarFuncionario(1);
 
-        assert.equal(
-            funcionario.horario_finalizado,
-            dados.horario_finalizado
-        );
+        expect(funcionario.horario_finalizado).toBe(dados.horario_finalizado);
     }
 );
 
@@ -152,9 +163,9 @@ test(
             servicos: [1]
         };
 
-        await assert.rejects(
-            () => sistema.criarFuncionario(funcionario)
-        );
+        await expect(
+            sistema.criarFuncionario(funcionario)
+        ).rejects.toThrow();
     }
 );
 
@@ -167,9 +178,9 @@ test(
             servicos: [1]
         };
 
-        await assert.rejects(
-            () => sistema.criarFuncionario(funcionario)
-        );
+        await expect(
+            sistema.criarFuncionario(funcionario)
+        ).rejects.toThrow();
     }
 );
 
@@ -182,9 +193,9 @@ test(
             servicos: [1]
         };
 
-        await assert.doesNotReject(
-            () => sistema.criarFuncionario(funcionario)
-        );
+        await expect(
+            sistema.criarFuncionario(funcionario)
+        ).resolves.not.toThrow();
     }
 );
 
@@ -196,54 +207,54 @@ test(
             dataHora: '2026-10-10T10:00:00'
         };
 
-        await assert.doesNotReject(
-            () => sistema.criarAgenda(agenda)
-        );
+        await expect(
+            sistema.criarAgenda(agenda)
+        ).resolves.not.toThrow();
     }
 );
 
 test(
     '2.2 - aceitar status Em trabalho',
     async () => {
-        await assert.doesNotReject(
-            () => sistema.atualizarStatusAgenda(1, 'Em trabalho')
-        );
+        await expect(
+            sistema.atualizarStatusAgenda(1, 'Em trabalho')
+        ).resolves.not.toThrow();
     }
 );
 
 test(
     '2.2 - aceitar status Cancelada',
     async () => {
-        await assert.doesNotReject(
-            () => sistema.atualizarStatusAgenda(1, 'Cancelada')
-        );
+        await expect(
+            sistema.atualizarStatusAgenda(1, 'Cancelada')
+        ).resolves.not.toThrow();
     }
 );
 
 test(
     '2.2 - aceitar status Concluída',
     async () => {
-        await assert.doesNotReject(
-            () => sistema.atualizarStatusAgenda(1, 'Concluída')
-        );
+        await expect(
+            sistema.atualizarStatusAgenda(1, 'Concluída')
+        ).resolves.not.toThrow();
     }
 );
 
 test(
     '2.2 - aceitar status Atrasada',
     async () => {
-        await assert.doesNotReject(
-            () => sistema.atualizarStatusAgenda(1, 'Atrasada')
-        );
+        await expect(
+            sistema.atualizarStatusAgenda(1, 'Atrasada')
+        ).resolves.not.toThrow();
     }
 );
 
 test(
     '2.2 - rejeitar status que não existe no enum',
     async () => {
-        await assert.rejects(
-            () => sistema.atualizarStatusAgenda(1, 'Status inválido')
-        );
+        await expect(
+            sistema.atualizarStatusAgenda(1, 'Status inválido')
+        ).rejects.toThrow();
     }
 );
 
@@ -259,10 +270,7 @@ test(
 
         const resultado = await sistema.criarAgenda(agenda);
 
-        assert.equal(
-            resultado.status,
-            'Atrasada'
-        );
+        expect(resultado.status).toBe('Atrasada');
     }
 );
 
@@ -274,10 +282,7 @@ test(
             'Cancelada'
         );
 
-        assert.equal(
-            resultado.status,
-            'Cancelada'
-        );
+        expect(resultado.status).toBe('Cancelada');
     }
 );
 
@@ -295,10 +300,7 @@ test(
 
         const resultado = await sistema.criarAgenda(agenda);
 
-        assert.equal(
-            resultado.descricao,
-            descricao
-        );
+        expect(resultado.descricao).toBe(descricao);
     }
 );
 
@@ -316,7 +318,7 @@ test(
 
         const resultado = await sistema.calcularValorTotal(dados);
 
-        assert.equal(resultado, 30);
+        expect(resultado).toBe(30);
     }
 );
 
@@ -338,7 +340,7 @@ test(
 
         const resultado = await sistema.calcularValorTotal(dados);
 
-        assert.equal(resultado, 40);
+        expect(resultado).toBe(40);
     }
 );
 
@@ -366,6 +368,47 @@ test(
 
         const resultado = await sistema.calcularValorTotal(dados);
 
-        assert.equal(resultado, 65);
+        expect(resultado).toBe(65);
+    }
+);
+
+test(
+    '4.1 Criar cliente, sucesso',
+    async () => {
+        const cliente1 = {
+            nome: "Paola da Silva",
+            telefone: "(38)99108-9663"
+        };
+        const resultado1 = await sistema.criarCliente(cliente1);
+
+        cliente1.nome = cliente1.nome.toLowerCase(); // O parse de zodSchemas torna o nome minúsculo, por isso foi ajustado aqui.
+
+        expect(resultado1.nome).toBe(cliente1.nome);
+        expect(resultado1.telefone).toBe(cliente1.telefone);
+    }
+);
+
+test(
+    '4.2 Criar Cliente, rejeitar clientes com dados duplicados',
+    async () => {
+        const cliente1 = {
+            nome: "Carlos",
+            telefone: "(38)99108-9663"
+        };
+
+        const cliente2 = {
+            nome: "Samantha",
+            telefone: "(38)99108-9663"
+        }
+
+        const resultado1 = await sistema.criarCliente(cliente1);
+        const resultado2 = await sistema.criarCliente(cliente2);
+
+        expect(resultado2).toEqual(
+            {
+                status: 'CANCELLED_BY_USER',
+                message: 'Operação necessária falhou, abortando...'
+            }
+        );
     }
 );
