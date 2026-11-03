@@ -11,19 +11,25 @@ export const parseServicos = z.object(
 )
 */
 
+
 import * as z from "zod";
 import { commonId } from "./idSchema";
 
-export const parseServicos = z.object({
-    id: commonId,
-    nome: z.string()
-        .trim()
+const nomeServico = z.string()
+    .trim()
+    .transform(nome => nome
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-zA-Z0-9\s]/g, "")
         .replace(/\s+/g, " ")
         .toLowerCase()
-        .min(1, "O nome do serviço é obrigatório"),
-    preco: z.number().nonnegative(),
-    desconto: z.number().nonnegative().nullable().optional()
+    )
+    .pipe(z.string().min(1, "O nome do serviço é obrigatório"));
+
+export const parseServicos = z.object({
+    id: commonId,
+    nome: nomeServico,
+    preco: z.number().nonnegative("O preço não pode ser negativo"),
+    desconto: z.number().nonnegative("O desconto não pode ser negativo").nullable().optional()
 });
+
