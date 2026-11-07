@@ -46,7 +46,7 @@ async function businessLogicCheck(data) {
                 já está registrado. Deseja prosseguir assim mesmo?`
         };
 
-        proceed = await notifier.carrier(newEvent, newEvent.status);
+        proceed = await notifier.carrier(newEvent, data);
 
     }
 
@@ -118,7 +118,7 @@ export async function update(data) {
                     já está registrado. Deseja prosseguir assim mesmo?`
             };
 
-            proceed = await notifier.carrier(newEvent, newEvent.status);
+            proceed = await notifier.carrier(newEvent, data);
 
         }
 
