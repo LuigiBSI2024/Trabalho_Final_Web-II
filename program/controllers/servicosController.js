@@ -1,5 +1,4 @@
-
-import * as servicosService from "../services/servicosService";
+import * as servicosService from "../services/servicosService.js";
 
 export async function createServico(req, res, next) {
     try {

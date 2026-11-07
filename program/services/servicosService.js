@@ -1,8 +1,7 @@
-
-import prisma from "../configuration/prismaDatabase";
-import { Conflict } from "../middlewares/commonExceptions";
-import * as servicoSchema from "../zodSchemas/servicosSchema";
-import { parseCommonId } from "../zodSchemas/idSchema";
+import prisma from "../configuration/prismaDatabase.js";
+import { Conflict } from "../middlewares/commonExceptions.js";
+import * as servicoSchema from "../zodSchemas/servicosSchema.js";
+import { parseCommonId } from "../zodSchemas/idSchema.js";
 
 const serviceReturns = {
     id: true,

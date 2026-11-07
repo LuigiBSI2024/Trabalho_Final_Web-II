@@ -1,8 +1,8 @@
-import prisma from "../configuration/prismaDatabase";
-import { Conflict } from "../middlewares/commonExceptions";
-import * as clienteSchema from "../zodSchemas/clienteSchema";
-import { parseCommonId } from "../zodSchemas/idSchema";
-import * as notifier from "./notifier";
+import prisma from "../configuration/prismaDatabase.js";
+import { Conflict } from "../middlewares/commonExceptions.js";
+import * as clienteSchema from "../zodSchemas/clienteSchema.js";
+import { parseCommonId } from "../zodSchemas/idSchema.js";
+import * as notifier from "./notifier.js";
 
 const clientReturns = {
     id: true,
@@ -41,7 +41,8 @@ async function businessLogicCheck(data) {
 
     if(dubiousData) {
         const newEvent = {
-            status: 'REQUIRES_CONFIRMATION',
+            status: 409,
+            type: 'REQUIRES_CONFIRMATION',
             message: `Este número de telefone: ${data.telefone}, 
                 já está registrado. Deseja prosseguir assim mesmo?`
         };
@@ -52,8 +53,9 @@ async function businessLogicCheck(data) {
 
     if(proceed !== true) {
         return {
-            status: 'CANCELLED_BY_USER',
-            message: 'Operação necessária falhou, abortando...'
+            status: 409,
+            type: 'CANCELLED_BY_USER',
+            message: 'Confirmação rejeitada, cancelando...'
         }
     }
     return null; // Sem erros ou impedimentos.
@@ -113,7 +115,8 @@ export async function update(data) {
 
         if(dubiousData) {
             const newEvent = {
-                status: 'REQUIRES_CONFIRMATION',
+                status: 409,
+                type: 'REQUIRES_CONFIRMATION',
                 message: `Este número de telefone: ${zodValidation.telefone}, 
                     já está registrado. Deseja prosseguir assim mesmo?`
             };
@@ -124,7 +127,8 @@ export async function update(data) {
 
         if(proceed !== true) {
             return {
-                status: 'CANCELLED_BY_USER',
+                status: 409,
+                type: 'CANCELLED_BY_USER',
                 message: 'Operação necessária falhou, abortando...'
             }
         }

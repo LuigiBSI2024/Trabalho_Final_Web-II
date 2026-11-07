@@ -1,6 +1,6 @@
 
 import express from "express";
-import * as servicosController from "../controllers/servicosController";
+import * as servicosController from "../controllers/servicosController.js";
 
 const router = express.Router();
 

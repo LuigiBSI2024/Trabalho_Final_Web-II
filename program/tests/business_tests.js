@@ -1,11 +1,18 @@
-import { expect, test, beforeAll, afterAll } from "vitest";
+import { expect, test, beforeAll, afterAll, beforeEach } from "vitest";
 import request from "supertest";
-import app from "../app";
-import * as envSetup from "./configuration/env_setup";
+import app from "../app.js";
+import * as envSetup from "./configuration/env_setup.js";
+import prisma from "../configuration/prismaDatabase.js";
 
 beforeAll(
     () => {
         envSetup.start();
+    }
+);
+
+beforeEach(
+    async () => {
+        await prisma.cliente.deleteMany(); // Apaga todas as linhas desta tabela sql, todo o conteúdo é zerado a cada teste.
     }
 );
 
@@ -14,6 +21,8 @@ afterAll(
         envSetup.end();
     }
 );
+
+const homePage = "/api"
 
 test(
     '1.1 - não permitir duas agendas do mesmo funcionário no mesmo horário',
@@ -133,11 +142,13 @@ test(
     '4.1 Criar cliente, sucesso',
     async () => {
         const cliente1 = {
-            nome: "Paola da Silva",
-            telefone: "(38)99108-9663"
+            nome: "Lopes da Silva",
+            telefone: "(38)99178-9663"
         };
         
-        const resposta = await request(app).post('/clients').send(cliente1);
+        const resposta = await request(app).post(`${homePage}/clientes`).send(cliente1);
+
+        console.log(resposta.body);
 
         expect(resposta.status).toBe(201);
         expect(resposta.body.nome).toBe(cliente1.nome.toLowerCase());
@@ -146,19 +157,26 @@ test(
 );
 
 test(
-    '4.2 Criar Cliente, rejeitar clientes com dados duplicados',
+    '4.2 Criar Cliente, clientes com dados duplicados',
     async () => {
         const cliente1 = { nome: "Carlos", telefone: "(38)99108-9663" };
         const cliente2 = { nome: "Samantha", telefone: "(38)99108-9663" };
 
-        await request(app).post('/clients').send(cliente1);
-        const resposta2 = await request(app).post('/clients').send(cliente2);
+        const resposta1 = await request(app).post(`${homePage}/clientes`).send(cliente1);
+        let resposta2 = await request(app).post(`${homePage}/clientes`).send(cliente2);
 
-        expect(resposta2.body).toEqual(
-            expect.objectContaining({
-                status: 'CANCELLED_BY_USER',
-                message: 'Operação necessária falhou, abortando...'
-            })
+        expect(resposta2.body).toStrictEqual(
+            {
+                status: 409,
+                type: 'CANCELLED_BY_USER',
+                message: 'Confirmação rejeitada, cancelando...'
+            }
         );
+
+        cliente2.confirmation = true;
+        resposta2 = await request(app).post(`${homePage}/clientes`).send(cliente2);
+
+        expect(resposta2.status).toBe(201);
+
     }
 );

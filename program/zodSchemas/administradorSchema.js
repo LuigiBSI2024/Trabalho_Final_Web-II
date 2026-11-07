@@ -1,5 +1,5 @@
 import * as z from "zod";
-import commonId from "./idSchema";
+import commonId from "./idSchema.js";
 
 export const parseAdministrador = z.object(
     {

@@ -1,5 +1,4 @@
-
-import * as funcionariosService from "../services/funcionariosService";
+import * as funcionariosService from "../services/funcionariosService.js";
 
 export async function createFuncionario(req, res, next) {
     try {
