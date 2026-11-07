@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "author": "Luigi Aranha, Ray and Victor Hugo",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "tests:logs": "vitest --silent=false"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -20,7 +21,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
+    "express": "^5.3.0",
     "prisma": "^7.10.0",
+    "supertest": "^7.3.2",
     "vitest": "^5.0.5"
   }
 }

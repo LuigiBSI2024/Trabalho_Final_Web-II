@@ -1,6 +1,6 @@
 
 import express from "express";
-import * as funcionariosController from "../controllers/funcionariosController";
+import * as funcionariosController from "../controllers/funcionariosController.js";
 
 const router = express.Router();
 

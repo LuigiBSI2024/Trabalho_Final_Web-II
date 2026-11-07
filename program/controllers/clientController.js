@@ -1,4 +1,4 @@
-import * as clientService from "../services/clientService";
+import * as clientService from "../services/clientService.js";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";

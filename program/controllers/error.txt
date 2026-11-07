@@ -1,0 +1,246 @@
+[2026-11-07T14:17:32.507Z] ConflictError: Este cliente: paola da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:23:19.374Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:23:35.626Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:23:38.009Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:23:53.936Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:25:29.590Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:25:55.272Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:26:47.866Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:28:05.880Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:28:20.945Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:28:44.045Z] ConflictError: Este cliente: teobaldo da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:33:32.160Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:35:17.098Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:35:56.957Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:37:13.500Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:37:50.460Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:38:21.361Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:38:57.744Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:39:08.050Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:40:58.092Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:41:09.303Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:42:09.615Z] ConflictError: Este cliente: cleitinho da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:65:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:50:56.771Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:51:30.655Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:51:37.821Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:51:59.319Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:52:30.234Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:52:32.919Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:52:43.948Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T14:52:46.687Z] ConflictError: Este cliente: pedro da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:66:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:07:22.254Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:08:30.593Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:08:49.889Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:09:00.137Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:09:03.183Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:09:18.761Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:09:27.187Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:09:55.580Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:10:05.204Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:10:48.365Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+
+[2026-11-07T15:12:35.140Z] ConflictError: Este cliente: lopes da silva, já está registrado.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:26:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/clientService.js:67:21)
+    at createClient (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/clientController.js:11:25)
+

@@ -11,9 +11,9 @@ export default router;
 
 
 import express from "express";
-import clientRoutes from "./clientRoutes";
-import servicosRoutes from "./servicosRoutes";
-import funcionariosRoutes from "./funcionariosRoutes";
+import clientRoutes from "./clientRoutes.js";
+import servicosRoutes from "./servicosRoutes.js";
+import funcionariosRoutes from "./funcionariosRoutes.js";
 
 const router = express.Router();
 
