@@ -61,7 +61,7 @@ model Agenda {
   data_horario DateTime
   valor_total Decimal
   status StatusAgenda
-  descricao String
+  descricao String?
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   servicos Servico[]

@@ -5,13 +5,17 @@ import "dotenv/config";
 import path from "path";
 import { defineConfig } from "prisma/config";
 
-dotenv.config( {path: path.resolve(process.cwd(), "secrets.env") } );
+// Lembre-se de trocar os nomes de arquivo das variáveis de ambiente, ao atualizar o esquema do banco de dados.
+dotenv.config( {path: path.resolve(process.cwd(), "secrets.env") } ); 
 
 export default defineConfig(
   {
     schema: "program/ORM/prisma/schema.prisma",
     migrations: {
       path: "program/ORM/prisma/migrations",
+    },
+    datasource: {
+      url: process.env.DATABASE_URL
     }
   }
 );
