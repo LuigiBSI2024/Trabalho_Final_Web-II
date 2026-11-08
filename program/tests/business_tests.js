@@ -4,6 +4,8 @@ import app from "../app.js";
 import * as envSetup from "./configuration/env_setup.js";
 import prisma from "../configuration/prismaDatabase.js";
 
+const homePage = "/api";
+
 beforeAll(
     () => {
         envSetup.start();
@@ -17,12 +19,11 @@ beforeEach(
 );
 
 afterAll(
-    () => {
+    async () => {
         envSetup.end();
+        await prisma.agenda.deleteMany(); // Apaga todo o conteúdo da tabela agenda.
     }
 );
-
-const homePage = "/api"
 
 test(
     '1.1 - não permitir duas agendas do mesmo funcionário no mesmo horário',
@@ -103,18 +104,40 @@ test(
 );
 
 test(
-    '2.2 - aceitar status Em trabalho (PATCH)',
+    '2.1. Criar agenda obrigatória, sucesso',
     async () => {
-        const resposta = await request(app)
-            .patch('/agendas/1/status')
-            .send({ status: 'Em trabalho' });
+        const agenda1 = {
+            cliente_fk: 1,
+            funcionario_fk: 1,
+            data_horario: new Date(),
+            status: "Em_Trabalho",
+            descricao: "Deseja que todos os serviços sejam feito totalmente na zero.",
+            servicos_fks: [1, 2, 3, 4]
+        };
 
-        expect(resposta.status).toBe(200);
+        const operacoesCliente = {
+            creme: 25.00,
+            deliniador: 40.50,
+        };
+
+        const calcularCobranca = await request(app).post(`${homePage}/agendas/valor-total/1`).send(operacoesCliente);
+        
+        expect(calcularCobranca.status).toBe(200);
+
+        const criarAgenda1 = {
+            ...agenda1,
+            valor_total: calcularCobranca.body.total
+        };
+        
+        let resposta = await request(app).post(`${homePage}/agendas`).send(criarAgenda1);
+
+        expect(resposta.status).toBe(201);
+        expect(resposta.body).toMatchObject(criarAgenda1);
     }
 );
 
 test(
-    '2.2 - rejeitar status que não existe no enum',
+    '2.2. Criar agenda,rejeitar status que não existe no enum',
     async () => {
         const resposta = await request(app)
             .patch('/agendas/1/status')
@@ -139,7 +162,7 @@ test(
 );
 
 test(
-    '4.1 Criar cliente, sucesso',
+    '4.1. Criar cliente, sucesso',
     async () => {
         const cliente1 = {
             nome: "Lopes da Silva",
@@ -157,7 +180,7 @@ test(
 );
 
 test(
-    '4.2 Criar Cliente, clientes com dados duplicados',
+    '4.2. Criar Cliente, clientes com dados duplicados',
     async () => {
         const cliente1 = { nome: "Carlos", telefone: "(38)99108-9663" };
         const cliente2 = { nome: "Samantha", telefone: "(38)99108-9663" };

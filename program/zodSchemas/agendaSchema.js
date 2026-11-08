@@ -9,6 +9,6 @@ export const parseAgenda = z.object(
         data_horario: z.iso.datetime(),
         valor_total: z.number(),
         status: z.enum( ["Em_Trabalho", "Cancelada", "Concluida", "Atrasada"] ),
-        descricao: z.string()
+        descricao: z.string().optional()
     }
 )
