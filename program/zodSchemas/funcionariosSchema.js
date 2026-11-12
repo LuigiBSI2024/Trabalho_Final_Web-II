@@ -13,8 +13,7 @@ export const parseFuncionarios = z.object(
 
 
 import * as z from "zod";
-import { commonId } from "./idSchema.js";
-
+import { commonId } from "./idSchema";
 export const parseFuncionarios = z.object({
     id: commonId,
 
