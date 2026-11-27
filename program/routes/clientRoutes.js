@@ -3,12 +3,12 @@ import * as clienteControler from "../controllers/clientController.js";
 
 const router = express.Router();
 
-router.post("/", clienteControler.createClient);
-router.get("/", clienteControler.searchClient);
-router.get("/:id", clienteControler.searchClient);
-router.get("/:telefone", clienteControler.searchClient);
-router.get("/:nome", clienteControler.searchClient);
-router.delete("/:id", clienteControler.deleteClient);
-router.patch("/:id", clienteControler.updateClient);
+router.post("/", clienteControler.createCliente);
+router.get("/", clienteControler.searchCliente);
+router.get("/:id", clienteControler.searchCliente);
+router.get("/:telefone", clienteControler.searchCliente);
+router.get("/:nome", clienteControler.searchCliente);
+router.delete("/:id", clienteControler.deleteCliente);
+router.patch("/:id", clienteControler.updateCliente);
 
 export default router;

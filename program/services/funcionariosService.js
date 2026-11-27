@@ -1,6 +1,6 @@
 
 import prisma from "../configuration/prismaDatabase.js";
-import { Conflict } from "../middlewares/commonExceptions.js";
+import { Conflict } from "../exceptions/commonExceptions.js";
 import * as funcionarioSchema from "../zodSchemas/funcionariosSchema.js";
 import { parseCommonId } from "../zodSchemas/idSchema.js";
 

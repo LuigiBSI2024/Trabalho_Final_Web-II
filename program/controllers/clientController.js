@@ -1,76 +1,68 @@
-import * as clientService from "../services/clientService.js";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import * as clienteService from "../services/clientService.js";
+import { schemaCliente } from "../zodSchemas/clienteSchema.js";
+import { zodCheck } from "../middlewares/validation.js";
+import { logRegister } from "../services/logRegister.js";
 
-const nomeDesteArquivo = fileURLToPath(import.meta.url);
-const nomeDoDiretorioDesteArquivo = path.dirname(nomeDesteArquivo);
-
-export async function createClient(req, res, next) {
+export async function createCliente(req, res, next) {
     try {
-        const cliente = await clientService.create(req.body);
-        return res.status(201).json(cliente);
+        const zodValidation = zodCheck(req.body, schemaCliente, null);
+        
+        if(zodValidation.success) { 
+            const cliente = await clienteService.create(zodValidation.data);
+            return res.status(200).json(cliente);
+        }
+        return res.status(zodValidation.status).json(zodValidation);
     } catch (error) {
-        const logMessage = `[${new Date().toISOString()}] ${error.stack || error}\n\n`; // Formatando o registro de erro antes de inserí-lo.
+        logRegister(error);
         
-        try {
-            const logPath = path.join(nomeDoDiretorioDesteArquivo, "error.txt"); // Define o local, nome e o formato do arquivo de erro.
-            fs.appendFileSync(logPath, logMessage, "utf8"); // Cria o arquivo de erro.
-        } catch (fileError) {
-            console.error("Não foi possível criar um arquivo de log: ", fileError);
-        }
-        
-        next(error);
+        return next(error);
     }
 }
 
-export async function deleteClient(req, res, next) {
+export async function deleteCliente(req, res, next) {
     try {
-        const cliente = await clientService.purge(req.body);
-        return res.status(201).json(cliente);
+        const zodValidation = zodCheck(req.body, schemaCliente, "optional");
+        
+        if(zodValidation.success) {   
+            const cliente = await clienteService.purge(zodValidation.data);
+            return res.status(200).json(cliente);
+        }
+        return res.status(zodValidation.status).json(zodValidation);
     } catch (error) {
-        const logMessage = `[${new Date().toISOString()}] ${error.stack || error}\n\n`; // Formatando o registro de erro antes de inserí-lo.
-        
-        try {
-            const logPath = path.join(nomeDoDiretorioDesteArquivo, "error.txt"); // Define o local, nome e o formato do arquivo de erro.
-            fs.appendFileSync(logPath, logMessage, "utf8"); // Cria o arquivo de erro.
-        } catch (fileError) {
-            console.error("Não foi possível criar um arquivo de log: ", fileError);
-        }
-        next(error);
+        logRegister(error);
+
+        return next(error);
     }
 }
 
-export async function updateClient(req, res, next) {
+export async function updateCliente(req, res, next) {
     try {
-        const cliente = await clientService.update(req.body);
-        return res.status(201).json(cliente);
-    } catch(error) {
-        const logMessage = `[${new Date().toISOString()}] ${error.stack || error}\n\n`; // Formatando o registro de erro antes de inserí-lo.
+        const zodValidation = zodCheck(req.body, schemaCliente, "optional");
         
-        try {
-            const logPath = path.join(nomeDoDiretorioDesteArquivo, "error.txt"); // Define o local, nome e o formato do arquivo de erro.
-            fs.appendFileSync(logPath, logMessage, "utf8"); // Cria o arquivo de erro.
-        } catch (fileError) {
-            console.error("Não foi possível criar um arquivo de log: ", fileError);
+        if(zodValidation.success) {   
+            const cliente = await clienteService.update(zodValidation.data);
+            return res.status(200).json(cliente);
         }
-        next(error);
+        return res.status(zodValidation.status).json(zodValidation);
+    } catch(error) {
+        logRegister(error);
+
+        return next(error);
     }
 }
 
-export async function searchClient(req, res, next) {
+export async function searchCliente(req, res, next) {
     try {
-        const cliente = await clientService.search(req.body);
-        return res.status(201).json(cliente);
-    } catch(error) {
-        const logMessage = `[${new Date().toISOString()}] ${error.stack || error}\n\n`; // Formatando o registro de erro antes de inserí-lo.
+        const zodValidation = zodCheck(req.body, schemaCliente, "optional");
         
-        try {
-            const logPath = path.join(nomeDoDiretorioDesteArquivo, "error.txt"); // Define o local, nome e o formato do arquivo de erro.
-            fs.appendFileSync(logPath, logMessage, "utf8"); // Cria o arquivo de erro.
-        } catch (fileError) {
-            console.error("Não foi possível criar um arquivo de log: ", fileError);
+        if(zodValidation.success) {   
+            const cliente = await clienteService.search(zodValidation.data);
+            return res.status(200).json(cliente);
         }
-        next(error);
+        return res.status(zodValidation.status).json(zodValidation);
+    } catch(error) {
+        logRegister(error);
+        
+        return next(error);
     }
 }

@@ -1,8 +1,5 @@
 import prisma from "../configuration/prismaDatabase.js";
-import { Conflict } from "../middlewares/commonExceptions.js";
-import * as clienteSchema from "../zodSchemas/clienteSchema.js";
-import { parseCommonId } from "../zodSchemas/idSchema.js";
-import * as notifier from "./notifier.js";
+import { Conflict } from "../exceptions/commonExceptions.js";
 
 const clientReturns = {
     id: true,
@@ -23,7 +20,11 @@ async function businessLogicCheck(data) {
     );
 
     if(doesExist) {
-        throw new Conflict(`Este cliente: ${data.nome}, já está registrado.`);
+        return {
+            message: `Este cliente: ${data.nome}, já está registrado.`,
+            status: 409
+        }
+
     }
 
     let dubiousData = await prisma.cliente.findFirst(
@@ -37,42 +38,38 @@ async function businessLogicCheck(data) {
         }        
     );
 
-    let proceed = true;
-
-    if(dubiousData) {
-        const newEvent = {
+    if(dubiousData && (Boolean(data.confirmation) === false)) {
+        return {
             status: 409,
             type: 'REQUIRES_CONFIRMATION',
             message: `Este número de telefone: ${data.telefone}, 
                 já está registrado. Deseja prosseguir assim mesmo?`
         };
-
-        proceed = await notifier.carrier(newEvent, data);
-
     }
 
-    if(proceed !== true) {
+    if(Boolean(data.confirmation)) {
         return {
-            status: 409,
-            type: 'CANCELLED_BY_USER',
-            message: 'Confirmação rejeitada, cancelando...'
+            status: 201,
+            message: `Dados duplicados criados com sucesso`,
+            type: "ALLOWED_BY_USER"
         }
     }
-    return null; // Sem erros ou impedimentos.
+    return true;// Tudo de acordo com a regra de negócios.
 }
 
 export async function create(data) {
     try {
-        const zodValidation = clienteSchema.parseCliente.parse(data);
-        let check = await businessLogicCheck(zodValidation);
+        let check = await businessLogicCheck(data);
         
-        if(check) {
+        if(check.status === 409) {
             return check;
         }
+        
+        delete data.confirmation; // A coluna confirmation não existe no banco de dados, servindo apenas aqui como confirmação.
     
         const criarCliente = await prisma.cliente.create(
             {
-                data: zodValidation,
+                data: data,
                 select: clientReturns
             }
         );
@@ -89,17 +86,16 @@ export async function update(data) {
     }
 
     try {
-        const zodValidation = clienteSchema.parseCliente.partial().parse(data);
         let dubiousData;
-        const targetId = zodValidation.id;
+        const targetId = data.id;
 
-        delete zodValidation.id; // Deleta o id do objeto para não causar erro no Prisma.
+        delete data.id; // Deleta o id do objeto para não causar erro no Prisma.
 
-        if(zodValidation.telefone) {
+        if(data.telefone) {
             dubiousData = await prisma.cliente.findUnique(
                 {
                     where: {
-                        telefone: zodValidation.telefone,
+                        telefone: data.telefone,
                         NOT: { 
                             id: targetId
                         } // Ignora o próprio cliente para não gerar falso conflito.
@@ -111,26 +107,13 @@ export async function update(data) {
             );
         }
 
-        let proceed = true;
-
         if(dubiousData) {
             const newEvent = {
                 status: 409,
                 type: 'REQUIRES_CONFIRMATION',
-                message: `Este número de telefone: ${zodValidation.telefone}, 
+                message: `Este número de telefone: ${data.telefone}, 
                     já está registrado. Deseja prosseguir assim mesmo?`
             };
-
-            proceed = await notifier.carrier(newEvent, data);
-
-        }
-
-        if(proceed !== true) {
-            return {
-                status: 409,
-                type: 'CANCELLED_BY_USER',
-                message: 'Operação necessária falhou, abortando...'
-            }
         }
 
         const atualizarCliente = await prisma.cliente.update(
@@ -138,7 +121,7 @@ export async function update(data) {
                 where: { 
                     id: targetId
                 },
-                data: zodValidation,
+                data: data,
                 select: clientReturns
             }
         );
@@ -195,13 +178,9 @@ export async function purge(data) {
     }
 
     try {
-        const parsedId = parseCommonId.parse(
-            { id: data.id }
-        );
-        
         const clienteDeletado = await prisma.cliente.delete( 
             {
-                where: { id: parsedId.id }, 
+                where: { id: data.id }, 
                 select: clientReturns
             }
         );

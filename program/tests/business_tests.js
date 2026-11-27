@@ -14,14 +14,16 @@ beforeAll(
 
 beforeEach(
     async () => {
-        await prisma.cliente.deleteMany(); // Apaga todas as linhas desta tabela sql, todo o conteúdo é zerado a cada teste.
+        await prisma.cliente.deleteMany();
+        await prisma.agenda.deleteMany();
     }
 );
 
 afterAll(
     async () => {
         envSetup.end();
-        await prisma.agenda.deleteMany(); // Apaga todo o conteúdo da tabela agenda.
+        await prisma.cliente.deleteMany();
+        await prisma.agenda.deleteMany();
     }
 );
 
@@ -104,12 +106,12 @@ test(
 );
 
 test(
-    '2.1. Criar agenda obrigatória, sucesso',
+    '2.1. Criar Agenda obrigatória, sucesso',
     async () => {
-        const agenda1 = {
+        const agenda = {
             cliente_fk: 1,
             funcionario_fk: 1,
-            data_horario: new Date(),
+            data_horario: String(new Date()),
             status: "Em_Trabalho",
             descricao: "Deseja que todos os serviços sejam feito totalmente na zero.",
             servicos_fks: [1, 2, 3, 4]
@@ -120,19 +122,15 @@ test(
             deliniador: 40.50,
         };
 
-        const calcularCobranca = await request(app).post(`${homePage}/agendas/valor-total/1`).send(operacoesCliente);
-        
-        expect(calcularCobranca.status).toBe(200);
-
-        const criarAgenda1 = {
-            ...agenda1,
-            valor_total: calcularCobranca.body.total
-        };
-        
-        let resposta = await request(app).post(`${homePage}/agendas`).send(criarAgenda1);
-
-        expect(resposta.status).toBe(201);
-        expect(resposta.body).toMatchObject(criarAgenda1);
+        const resposta = await request(app)
+            .post(`${homePage}/agendas/`)
+            .send(
+                {
+                    ...agenda,
+                    valor_total: operacoesCliente
+                }
+            );
+        expect(resposta.body).toBe(1);
     }
 );
 
@@ -140,7 +138,7 @@ test(
     '2.2. Criar agenda,rejeitar status que não existe no enum',
     async () => {
         const resposta = await request(app)
-            .patch('/agendas/1/status')
+            .patch(`${homePage}/agendas/`)
             .send({ status: 'Status inválido' });
 
         expect(resposta.status).toBe(400);
@@ -166,40 +164,57 @@ test(
     async () => {
         const cliente1 = {
             nome: "Lopes da Silva",
-            telefone: "(38)99178-9663"
+            telefone: "3899178-9663"
         };
         
         const resposta = await request(app).post(`${homePage}/clientes`).send(cliente1);
 
         console.log(resposta.body);
 
-        expect(resposta.status).toBe(201);
+        expect(resposta.status).toBe(200);
         expect(resposta.body.nome).toBe(cliente1.nome.toLowerCase());
         expect(resposta.body.telefone).toBe(cliente1.telefone);
     }
 );
 
 test(
-    '4.2. Criar Cliente, clientes com dados duplicados',
+    '4.2. Criar Cliente, clientes com dados duplicados, falha',
     async () => {
         const cliente1 = { nome: "Carlos", telefone: "(38)99108-9663" };
-        const cliente2 = { nome: "Samantha", telefone: "(38)99108-9663" };
+        const cliente2 = { nome: "Carlos", telefone: "(38)99108-9663" };
 
         const resposta1 = await request(app).post(`${homePage}/clientes`).send(cliente1);
         let resposta2 = await request(app).post(`${homePage}/clientes`).send(cliente2);
 
-        expect(resposta2.body).toStrictEqual(
-            {
-                status: 409,
-                type: 'CANCELLED_BY_USER',
-                message: 'Confirmação rejeitada, cancelando...'
-            }
-        );
+        cliente2.confirmation = true;
+        expect(resposta2.body.status).toBe(409);
+
+        const cliente3 = { nome: "Rodolfo", telefone: "(38)99108-9663" };
+        let resposta3 = await request(app).post(`${homePage}/clientes`).send(cliente3);
+        expect(resposta3.body.status).toBe(409);
+    }
+);
+
+
+test(
+    '4.3. Criar Cliente, clientes com dados duplicados, sucesso',
+    async () => {
+        const cliente1 = { nome: "Carlos", telefone: "(38)99108-9663" };
+        const cliente2 = { nome: "Carlos", telefone: "(38)99108-9663" };
+
+        const resposta1 = await request(app).post(`${homePage}/clientes`).send(cliente1);
+        let resposta2 = await request(app).post(`${homePage}/clientes`).send(cliente2);
 
         cliente2.confirmation = true;
-        resposta2 = await request(app).post(`${homePage}/clientes`).send(cliente2);
+        expect(resposta2.body.status).toBe(409);
 
-        expect(resposta2.status).toBe(201);
+        let cliente3 = { nome: "Rodolfo", telefone: "(38)99108-9663" };
+        let resposta3 = await request(app).post(`${homePage}/clientes`).send(cliente3);
+        expect(resposta3.body.status).toBe(409);
 
+        cliente3 = { nome: "Rodolfo", telefone: "(38)99108-9663", confirmation: true };
+        resposta3 = await request(app).post(`${homePage}/clientes`).send(cliente3);
+        expect(resposta3.body.nome).toBe(cliente3.nome.toLowerCase());
+        expect(resposta3.body.telefone).toBe(cliente3.telefone);
     }
 );

@@ -222,7 +222,7 @@ export type AgendaGroupByOutputType = {
   data_horario: Date
   valor_total: runtime.Decimal
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao: string | null
   created_at: Date
   updated_at: Date
   _count: AgendaCountAggregateOutputType | null
@@ -257,7 +257,7 @@ export type AgendaWhereInput = {
   data_horario?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   valor_total?: Prisma.DecimalFilter<"Agenda"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFilter<"Agenda"> | $Enums.StatusAgenda
-  descricao?: Prisma.StringFilter<"Agenda"> | string
+  descricao?: Prisma.StringNullableFilter<"Agenda"> | string | null
   created_at?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   cliente?: Prisma.XOR<Prisma.ClienteScalarRelationFilter, Prisma.ClienteWhereInput>
@@ -272,7 +272,7 @@ export type AgendaOrderByWithRelationInput = {
   data_horario?: Prisma.SortOrder
   valor_total?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  descricao?: Prisma.SortOrder
+  descricao?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   cliente?: Prisma.ClienteOrderByWithRelationInput
@@ -290,7 +290,7 @@ export type AgendaWhereUniqueInput = Prisma.AtLeast<{
   data_horario?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   valor_total?: Prisma.DecimalFilter<"Agenda"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFilter<"Agenda"> | $Enums.StatusAgenda
-  descricao?: Prisma.StringFilter<"Agenda"> | string
+  descricao?: Prisma.StringNullableFilter<"Agenda"> | string | null
   created_at?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   cliente?: Prisma.XOR<Prisma.ClienteScalarRelationFilter, Prisma.ClienteWhereInput>
@@ -305,7 +305,7 @@ export type AgendaOrderByWithAggregationInput = {
   data_horario?: Prisma.SortOrder
   valor_total?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  descricao?: Prisma.SortOrder
+  descricao?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.AgendaCountOrderByAggregateInput
@@ -325,7 +325,7 @@ export type AgendaScalarWhereWithAggregatesInput = {
   data_horario?: Prisma.DateTimeWithAggregatesFilter<"Agenda"> | Date | string
   valor_total?: Prisma.DecimalWithAggregatesFilter<"Agenda"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaWithAggregatesFilter<"Agenda"> | $Enums.StatusAgenda
-  descricao?: Prisma.StringWithAggregatesFilter<"Agenda"> | string
+  descricao?: Prisma.StringNullableWithAggregatesFilter<"Agenda"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Agenda"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Agenda"> | Date | string
 }
@@ -334,7 +334,7 @@ export type AgendaCreateInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   cliente: Prisma.ClienteCreateNestedOneWithoutAgendaInput
@@ -349,7 +349,7 @@ export type AgendaUncheckedCreateInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   servicos?: Prisma.ServicoUncheckedCreateNestedManyWithoutAgendasInput
@@ -359,7 +359,7 @@ export type AgendaUpdateInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutAgendaNestedInput
@@ -374,7 +374,7 @@ export type AgendaUncheckedUpdateInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   servicos?: Prisma.ServicoUncheckedUpdateManyWithoutAgendasNestedInput
@@ -387,7 +387,7 @@ export type AgendaCreateManyInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -396,7 +396,7 @@ export type AgendaUpdateManyMutationInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -408,7 +408,7 @@ export type AgendaUncheckedUpdateManyInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -599,11 +599,15 @@ export type EnumStatusAgendaFieldUpdateOperationsInput = {
   set?: $Enums.StatusAgenda
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type AgendaCreateWithoutServicosInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   cliente: Prisma.ClienteCreateNestedOneWithoutAgendaInput
@@ -617,7 +621,7 @@ export type AgendaUncheckedCreateWithoutServicosInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -653,7 +657,7 @@ export type AgendaScalarWhereInput = {
   data_horario?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   valor_total?: Prisma.DecimalFilter<"Agenda"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFilter<"Agenda"> | $Enums.StatusAgenda
-  descricao?: Prisma.StringFilter<"Agenda"> | string
+  descricao?: Prisma.StringNullableFilter<"Agenda"> | string | null
   created_at?: Prisma.DateTimeFilter<"Agenda"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Agenda"> | Date | string
 }
@@ -662,7 +666,7 @@ export type AgendaCreateWithoutFuncionarioInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   cliente: Prisma.ClienteCreateNestedOneWithoutAgendaInput
@@ -675,7 +679,7 @@ export type AgendaUncheckedCreateWithoutFuncionarioInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   servicos?: Prisma.ServicoUncheckedCreateNestedManyWithoutAgendasInput
@@ -711,7 +715,7 @@ export type AgendaCreateWithoutClienteInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   funcionario: Prisma.FuncionarioCreateNestedOneWithoutAgendaInput
@@ -724,7 +728,7 @@ export type AgendaUncheckedCreateWithoutClienteInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
   servicos?: Prisma.ServicoUncheckedCreateNestedManyWithoutAgendasInput
@@ -760,7 +764,7 @@ export type AgendaUpdateWithoutServicosInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutAgendaNestedInput
@@ -774,7 +778,7 @@ export type AgendaUncheckedUpdateWithoutServicosInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -786,7 +790,7 @@ export type AgendaUncheckedUpdateManyWithoutServicosInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -797,7 +801,7 @@ export type AgendaCreateManyFuncionarioInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -806,7 +810,7 @@ export type AgendaUpdateWithoutFuncionarioInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutAgendaNestedInput
@@ -819,7 +823,7 @@ export type AgendaUncheckedUpdateWithoutFuncionarioInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   servicos?: Prisma.ServicoUncheckedUpdateManyWithoutAgendasNestedInput
@@ -831,7 +835,7 @@ export type AgendaUncheckedUpdateManyWithoutFuncionarioInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -842,7 +846,7 @@ export type AgendaCreateManyClienteInput = {
   data_horario: Date | string
   valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status: $Enums.StatusAgenda
-  descricao: string
+  descricao?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -851,7 +855,7 @@ export type AgendaUpdateWithoutClienteInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   funcionario?: Prisma.FuncionarioUpdateOneRequiredWithoutAgendaNestedInput
@@ -864,7 +868,7 @@ export type AgendaUncheckedUpdateWithoutClienteInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   servicos?: Prisma.ServicoUncheckedUpdateManyWithoutAgendasNestedInput
@@ -876,7 +880,7 @@ export type AgendaUncheckedUpdateManyWithoutClienteInput = {
   data_horario?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStatusAgendaFieldUpdateOperationsInput | $Enums.StatusAgenda
-  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -998,7 +1002,7 @@ export type $AgendaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     data_horario: Date
     valor_total: runtime.Decimal
     status: $Enums.StatusAgenda
-    descricao: string
+    descricao: string | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["agenda"]>
