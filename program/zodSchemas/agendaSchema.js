@@ -10,6 +10,6 @@ export const schemaAgenda = z.object(
         valor_total: z.record(z.string(), z.number().positive()),
         status: z.enum(["Em_Trabalho", "Cancelada", "Concluida", "Atrasada"]),
         descricao: z.string().max(1000, "O tamanho máximo é 1000 caracteres").optional(),
-        servicos_fks: z.array(commonId).min(1)
+        servicos: z.array(commonId).min(1)
     }
 );

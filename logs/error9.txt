@@ -1,0 +1,12 @@
+[2026-12-08T22:57:33.306Z] Error: Data ou horário inválido.
+    at businessLogicCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/agendaService.js:37:15)
+    at Module.create (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/agendaService.js:81:27)
+    at createAgenda (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/agendaController.js:11:48)
+    at Layer.handleRequest (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/layer.js:152:17)
+    at next (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/route.js:117:3)
+    at handle (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/layer.js:152:17)
+    at /home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:295:15
+    at processParams (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:582:12)
+

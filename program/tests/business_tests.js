@@ -111,11 +111,13 @@ test(
         const agenda = {
             cliente_fk: 1,
             funcionario_fk: 1,
-            data_horario: String(new Date()),
+            data_horario: new Date().toDateString(), // Formatado para um objeto compatível.,
             status: "Em_Trabalho",
             descricao: "Deseja que todos os serviços sejam feito totalmente na zero.",
-            servicos_fks: [1, 2, 3, 4]
+            servicos: [1, 2, 3, 4]
         };
+
+        console.log("Abacaxi " + agenda.data_horario);
 
         const operacoesCliente = {
             creme: 25.00,
