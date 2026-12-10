@@ -3,6 +3,7 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -13,7 +14,7 @@ datasource db {
 }
 
 model Servico {
-  id Int @id @default( autoincrement() )
+  id Int @id @default(autoincrement())
   nome String
   preco Decimal
   desconto Decimal?
@@ -22,7 +23,7 @@ model Servico {
 }
 
 model Funcionario {
-  id Int @id @default( autoincrement() )
+  id Int @id @default(autoincrement())
   nome String
   especialidade String
   horario_iniciado DateTime
@@ -32,7 +33,7 @@ model Funcionario {
 }
 
 model Administrador {
-  id Int @id @default( autoincrement() )
+  id Int @id @default(autoincrement())
   nome String @unique
   nome_estabelecimento String @unique
   senha String
@@ -40,9 +41,9 @@ model Administrador {
 }
 
 model Cliente {
-  id Int @id @default( autoincrement() )
+  id Int @id @default(autoincrement())
   nome String
-  telefone String 
+  telefone String
   agenda Agenda[]
   foto_perfil String?
 }
@@ -55,7 +56,7 @@ enum StatusAgenda {
 }
 
 model Agenda {
-  id Int @id @default( autoincrement() )
+  id Int @id @default(autoincrement())
   cliente_fk Int
   cliente Cliente @relation(fields: [cliente_fk], references: [id])
   funcionario_fk Int
