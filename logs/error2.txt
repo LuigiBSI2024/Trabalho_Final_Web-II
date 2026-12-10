@@ -1,0 +1,30 @@
+[2026-11-27T23:42:52.603Z] PrismaClientValidationError: 
+Invalid `prisma.agenda.findFirst()` invocation in
+/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/agendaService.js:38:48
+
+  35 horarioDesejado.setMilliseconds(0);
+  36 horarioDesejado.setSeconds(0);
+  37 
+→ 38 let scheduleConflict = await prisma.agenda.findFirst({
+       where: {
+         funcionario_fk: 1,
+         data_horario: new Date("Invalid Date")
+                       ~~~~~~~~~~~~~~~~~~~~~~~~
+       },
+       select: {
+         id: true
+       }
+     })
+
+Invalid value for argument `data_horario`: Provided Date object is invalid. Expected Date.
+    at Fr (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:1374)
+    at e.throwValidationError (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:10238)
+    at us (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:7568)
+    at cs (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:8928)
+    at us (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:8434)
+    at cs (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:8928)
+    at Wt (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:5925)
+    at Vr (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:5827)
+    at /home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:99:7591
+    at Object.runInChildSpan (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:65:2564)
+

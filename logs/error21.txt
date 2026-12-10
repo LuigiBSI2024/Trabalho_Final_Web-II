@@ -1,0 +1,49 @@
+[2026-12-10T13:26:25.276Z] PrismaClientValidationError: 
+Invalid `prisma.agenda.create()` invocation in
+/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/services/agendaService.js:102:26
+
+   99     return check;
+  100 }
+  101 
+→ 102 return prisma.agenda.create({
+        data: {
+          cliente_fk: 1,
+          funcionario_fk: 1,
+          data_horario: new Date("2026-12-10T03:00:00.000Z"),
+          valor_total: 65.5,
+          status: "Em_Trabalho",
+          descricao: "Deseja que todos os serviços sejam feito totalmente na zero.",
+          servicos_fks: [
+          ~~~~~~~~~~~~
+            1,
+            2,
+            3,
+            4
+          ],
+      ?   id?: Int,
+      ?   created_at?: DateTime,
+      ?   updated_at?: DateTime,
+      ?   servicos?: ServicoUncheckedCreateNestedManyWithoutAgendasInput
+        },
+        select: {
+          id: true,
+          cliente_fk: true,
+          funcionario_fk: true,
+          data_horario: true,
+          valor_total: true,
+          status: true,
+          descricao: true,
+          created_at: true,
+          updated_at: true
+        }
+      })
+
+Unknown argument `servicos_fks`. Available options are marked with ?.
+    at Fr (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:10:1374)
+    at vn.handleRequestError (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:65:8277)
+    at vn.handleAndLogRequestError (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:65:7929)
+    at vn.request (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:65:7636)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/@prisma/client/runtime/client.js:99:6921)
+    at createAgenda (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/agendaController.js:11:28)
+

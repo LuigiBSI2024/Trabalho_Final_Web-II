@@ -7,7 +7,7 @@ export default defineConfig(
         test: {
             include: ["program/tests/*.js"],
             testTimeout: 30000,
-            env: process.env.TEST_DATABASE_URL
+            env: process.env.DATABASE_URL
         }
     }
 );

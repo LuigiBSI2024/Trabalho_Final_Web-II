@@ -1,6 +1,5 @@
 import prisma from "../configuration/prismaDatabase.js";
-import * as agendaSchema from "../zodSchemas/agendaSchema.js";
-import { parseCommonId } from "../zodSchemas/idSchema";
+import { Conflict } from "../exceptions/commonExceptions.js"
 
 const agendaReturns = {
     id: true,
@@ -14,74 +13,98 @@ const agendaReturns = {
     updated_at: true
 };
 
-async function sumTotalValue(values) { // Use para valores negativos ou positivos.
+function sumTotalValue(values) { // Use para valores negativos ou positivos.
     let total = 0;
-    
-    values.forEach(
-        (item) => { 
-            total += Number(item) || 0;
-        }
-    );
+
+    for(const item of values) {
+        if(typeof item === 'boolean' || item === null || item === '' || !Number.isFinite(Number(item)) ) {
+            return {
+                status: 422,
+                type: 'UNPROCESSABLE_CONTENT',
+                message: `O valor a ser somado é um(a) ${typeof(item)}, portanto não pode ser somado.`
+            }
+        } 
+        total += Number(item);
+    }
     
     return total;
-};
+}
 
-async function businessLogicCheck(data) {
-    const horarioDesejado = new Date(data.dataHorario);
-    horarioDesejado.setMilliseconds(0);
-    horarioDesejado.setSeconds(0);
+function normalizeDate(data) {
+    // Aceita dataHorario ou data_horario, mas o que será usado será dados.data_horario.
+    const { dataHorario, ...dados } = data;
+    const valor = dataHorario ?? dados.data_horario;
 
-    let scheduleConflict = await prisma.agenda.findFirst(
-        {
-            where: {
-                funcionario_fk: data.funcionario_fk,
-                data_horario: horarioDesejado
-            },
-            select: {
-                id: true
-            }
-        }
-    );
-
-    if(scheduleConflict) {
-        throw new Conflict(`Este horário ${data.dataHorario}, já está reservado.`);
+    if(valor !== undefined) {
+        const horario = new Date(valor);
+        horario.setSeconds(0, 0);
+        dados.data_horario = horario;
     }
 
-    if(data.descricao?.length() > 1000) {
+    return dados;
+}
+
+async function businessLogicCheck(data, id) {
+    if(data.data_horario !== undefined && Number.isNaN(data.data_horario.getTime())) {
         return {
-            status: 413,
-            type: 'TOO_LARGE',
-            message: `A quantidade máxima de caracteres é 1000, tente
-                reescrever de maneira concisa.`,
+            status: 422,
+            type: 'UNPROCESSABLE_CONTENT',
+            message: 'Data ou horário inválido.'
         };
+    }
+
+    if(data.descricao?.length > 1000) {
+        return {
+            status: 422,
+            type: 'UNPROCESSABLE_CONTENT',
+            message: 'A quantidade máxima de caracteres é 1000, tente reescrever de maneira concisa.'
+        };
+    }
+
+    if(data.funcionario_fk && data.data_horario) {
+        const scheduleConflict = await prisma.agenda.findFirst(
+            {
+                where: {
+                    funcionario_fk: data.funcionario_fk,
+                    data_horario: data.data_horario,
+                    id: id ? { not: id } : undefined // Ignora o próprio registro sem falhar no update.
+                },
+                select: {
+                    id: true
+                }
+            }
+        );
+
+        if(scheduleConflict) {
+            throw new Conflict(`O horário ${data.data_horario.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} já está reservado.`);
+        }
     }
 
     return false;
 }
 
 export async function create(data) {
-    try {
-        data.valor_total = sumTotalValue(Object.values(data.valor_total));
+    const dados = normalizeDate(data);
+    const total = sumTotalValue(Object.values(dados.valor_total));
 
-        const zodValidation = agendaSchema.parseAgenda.parse(data);
-
-        let check = await businessLogicCheck(zodValidation);
-        
-        if(check) {
-            return check;
-        }
-    
-        const criarAgenda = await prisma.agenda.create(
-            {
-                data: zodValidation,
-                select: agendaReturns
-            }
-        );
-
-        return criarAgenda;
-    } catch(error) {
-        throw error;
+    if(typeof total !== 'number') {
+        return total;
     }
+
+    dados.valor_total = total;
+
+    const check = await businessLogicCheck(dados);
+
+    if(check) {
+        return check;
+    }
+
+    return prisma.agenda.create(
+        {
+            data: dados,
+            select: agendaReturns
+        }
+    );
 }
 
 export async function update(data) {
@@ -89,28 +112,38 @@ export async function update(data) {
         throw new Error("ID obrigatório para atualização.");
     }
 
-    try {
-        const check = businessLogicCheck(data);
-        const zodValidation = agendaSchema.parseAgenda.partial().parse(data);
+    const { id, ...dados } = normalizeDate(data);
 
-        if(check) {
-            return check;
+    if(dados.valor_total !== undefined) {
+        const total = sumTotalValue(Object.values(dados.valor_total));
+
+        if(typeof total !== 'number') {
+            return total;
         }
 
-        const atualizarAgenda = await prisma.agenda.update(
-            {
-                where: { 
-                    id: zodValidation.id
-                },
-                data: zodValidation,
-                select: agendaReturns
-            }
-        );
-
-        return atualizarAgenda;
-    } catch(error) {
-        throw error;
+        dados.valor_total = total;
     }
+
+    let dadosParaChecar = dados;
+
+    if(dados.data_horario || dados.funcionario_fk) {
+        const atual = await prisma.agenda.findUnique({ where: { id } });
+        dadosParaChecar = { ...atual, ...dados };
+    }
+
+    const check = await businessLogicCheck(dadosParaChecar, id);
+
+    if(check) {
+        return check;
+    }
+
+    return prisma.agenda.update(
+        {
+            where: { id },
+            data: dados,
+            select: agendaReturns
+        }
+    );
 }
 
 export async function search(params = {}) {
@@ -118,32 +151,36 @@ export async function search(params = {}) {
         const agenda = await prisma.agenda.findMany(
             {
                 where: {
-                    id: params.cliente_fk
+                    cliente_fk: params.cliente_fk
                 },
                 select: agendaReturns
             }
         );
 
-        return agenda ? [agenda] : [];
+        return agenda;
     }
 
     if(params.funcionario_fk) {
         const agenda = await prisma.agenda.findMany(
             {
                 where: {
-                    id: params.funcionario_fk
+                    funcionario_fk: params.funcionario_fk
                 },
                 select: agendaReturns
             }
         );
 
-        return agenda ? [agenda] : [];
+        return agenda;
     }
 
     const searchValues = {};
     
     if(params.dataHorario) {
-        searchValues.dataHorario = new Date(params.dataHorario);
+        let horarioProcurado = new Date(params.dataHorario);
+        horarioProcurado.setMilliseconds(0);
+        horarioProcurado.setSeconds(0);
+
+        searchValues.data_horario = horarioProcurado;
     }
 
     const agendas = await prisma.agenda.findMany(
@@ -163,13 +200,9 @@ export async function purge(data) {
     }
 
     try {
-        const parsedId = parseCommonId.parse(
-            { id: data.id }
-        );
-        
         const agendaDeletada = await prisma.agenda.delete( 
             {
-                where: { id: parsedId.id }, 
+                where: { id: data.id }, 
                 select: agendaReturns
             }
         );
