@@ -1,12 +1,16 @@
-import express from "express";
+﻿import express from "express";
 import * as administradorController from "../controllers/administradorController.js";
+import { verificarAdmin } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
+// Criação de administrador (pública para bootstrap inicial do sistema)
 router.post("/", administradorController.createAdministrador);
-router.get("/", administradorController.searchAdministrador);
-router.get("/:id", administradorController.searchAdministrador);
-router.patch("/:id", administradorController.updateAdministrador);
-router.delete("/:id", administradorController.deleteAdministrador);
+
+// Rotas protegidas: exigem token JWT válido de um usuário privilegiado (ADMIN)
+router.get("/", verificarAdmin, administradorController.searchAdministrador);
+router.get("/:id", verificarAdmin, administradorController.searchAdministrador);
+router.patch("/:id", verificarAdmin, administradorController.updateAdministrador);
+router.delete("/:id", verificarAdmin, administradorController.deleteAdministrador);
 
 export default router;
