@@ -8,7 +8,7 @@ export function zodCheck(data, schema, type) {
         type = String(type).toUpperCase();
 
         if(type === "OPTIONAL") {
-            zodValidation = schema.partial().parse(data);
+            zodValidation = schema.partial().parse(data ?? {}); // O navegador passa undefined em get, portanto o verificador ternário.
         } 
         else {
             zodValidation = schema.parse(data);
