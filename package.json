@@ -8,9 +8,11 @@
   "directories": {
     "test": "tests"
   },
+  "engines": { "node": "24.x" },
   "scripts": {
     "test": "vitest",
-    "tests:logs": "vitest --silent=false"
+    "tests:logs": "vitest --silent=false",
+    "postinstall": "prisma generate --config prisma7.config.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -20,7 +22,8 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "pg": "^8.23.1",
-    "zod": "^4.6.5"
+    "zod": "^4.6.5",
+    "express": "^5.3.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
