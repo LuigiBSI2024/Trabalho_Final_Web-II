@@ -30,6 +30,6 @@ Uploadcare; sem a chave e com `PERMITIR_FOTO_LOCAL="YES"`, fica em `program/uplo
 5. `npx vitest run`
 
 ## Autores
-Luigi Aranha
-Ray Silva
+Luigi Aranha \
+Ray Silva \
 Victor Hugo
