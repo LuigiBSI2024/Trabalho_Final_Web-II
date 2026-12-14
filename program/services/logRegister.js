@@ -18,5 +18,6 @@ export function logRegister(error) {
         fs.appendFileSync(destinyPath, logMessage, "utf8"); // Cria o arquivo de erro.
     } catch (fileError) {
         console.error("Não foi possível criar um arquivo de log: ", fileError);
+        console.error(error);
     }
 }
