@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 import "dotenv/config";
 import path from "path";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../orm/generated/prisma/client.ts";
+import { PrismaClient } from "@prisma/client";
 
 dotenv.config( {path: path.resolve(process.cwd(), "secrets.env") } );
 
