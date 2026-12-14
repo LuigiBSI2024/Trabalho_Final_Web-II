@@ -28,3 +28,8 @@ Uploadcare; sem a chave e com `PERMITIR_FOTO_LOCAL="YES"`, fica em `program/uplo
 4. Crie `tests.env` com `DATABASE_URL` de um banco **exclusivo para testes** (os dados são apagados)
    e aplique as migrations nele também, definindo `DATABASE_URL` no terminal antes do passo 3.
 5. `npx vitest run`
+
+## Autores
+Luigi Aranha
+Ray Silva
+Victor Hugo
