@@ -2,7 +2,7 @@ import { randomBytes, scryptSync } from "node:crypto";
 import prisma from "../configuration/prismaDatabase.js";
 import { Conflict } from "../exceptions/commonExceptions.js";
 
-const adminReturns = { id: true, nome: true, nome_estabelecimento: true };
+const adminReturns = { id: true, nome: true, nome_estabelecimento: true, foto_perfil: true };
 
 function hashSenha(senha) {
     const salt = randomBytes(16).toString("hex");

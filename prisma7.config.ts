@@ -10,9 +10,9 @@ dotenv.config( {path: path.resolve(process.cwd(), "secrets.env") } );
 
 export default defineConfig(
   {
-    schema: "program/ORM/prisma/schema.prisma",
+    schema: "program/orm/prisma/schema.prisma",
     migrations: {
-      path: "program/ORM/prisma/migrations",
+      path: "program/orm/prisma/migrations",
     },
     datasource: {
       url: process.env.DATABASE_URL

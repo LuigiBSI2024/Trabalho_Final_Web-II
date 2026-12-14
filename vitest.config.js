@@ -7,7 +7,9 @@ export default defineConfig(
         test: {
             include: ["program/tests/*.js"],
             testTimeout: 30000,
-            env: process.env.DATABASE_URL
+            // Os arquivos compartilham o mesmo banco, então rodam um de cada vez.
+            fileParallelism: false,
+            setupFiles: ["./program/tests/configuration/setup.js"]
         }
     }
 );

@@ -1,0 +1,26 @@
+[2026-12-14T00:16:42.152Z] ZodError: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "Em_Trabalho",
+      "Cancelada",
+      "Concluida",
+      "Atrasada"
+    ],
+    "path": [
+      "status"
+    ],
+    "message": "Invalid option: expected one of \"Em_Trabalho\"|\"Cancelada\"|\"Concluida\"|\"Atrasada\""
+  }
+]
+    at zodCheck (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/middlewares/validation.js:11:46)
+    at updateAgenda (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/program/controllers/agendaController.js:40:31)
+    at Layer.handleRequest (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/layer.js:152:17)
+    at next (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/route.js:157:13)
+    at Route.dispatch (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/route.js:117:3)
+    at handle (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:435:11)
+    at Layer.handleRequest (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/lib/layer.js:152:17)
+    at /home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:295:15
+    at param (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:600:14)
+    at param (/home/qhorus/Área de trabalho/Zona-1/IFNMG/Web-II/Trabalho_Final_Web-II-main/node_modules/router/index.js:610:14)
+

@@ -1,0 +1,7 @@
+[2026-12-14T21:47:06.389Z] Error: Configure UPLOADCARE_CDN_BASE (ex.: https://SEU_SUBDOMINIO.ucarecd.net).
+    at erro (/home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/services/armazenamentoFoto.js:12:26)
+    at enviarParaUploadcare (/home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/services/armazenamentoFoto.js:18:15)
+    at enviarFoto (/home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/services/armazenamentoFoto.js:65:51)
+    at /home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/controllers/fotoController.js:20:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+

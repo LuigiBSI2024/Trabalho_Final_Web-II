@@ -50,9 +50,12 @@ test("salva a senha criptografada no banco", async () => {
 });
 
 test("não permite administrador com nome repetido", async () => {
-    await request(app).post(rota).send(admin);
+    const { token } = await criarEAutenticarAdmin();
 
-    const resposta = await request(app).post(rota).send(admin);
+    const resposta = await request(app)
+        .post(rota)
+        .set("Authorization", `Bearer ${token}`)
+        .send(admin);
 
     expect(resposta.status).toBe(409);
 });

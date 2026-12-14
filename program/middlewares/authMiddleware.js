@@ -1,4 +1,5 @@
 ﻿import jwt from "jsonwebtoken";
+import prisma from "../configuration/prismaDatabase.js";
 
 /**
  * Middleware de Autenticação e Autorização (Privilégio de Administrador).
@@ -40,5 +41,18 @@ export function verificarAdmin(req, res, next) {
             success: false,
             message: "Token inválido ou expirado."
         });
+    }
+}
+
+/**
+ * Permite criar o PRIMEIRO administrador sem token (bootstrap do sistema).
+ * Havendo ao menos um administrador, criar outro exige token de ADMIN.
+ */
+export async function verificarAdminExcetoPrimeiro(req, res, next) {
+    try {
+        const total = await prisma.administrador.count();
+        return total === 0 ? next() : verificarAdmin(req, res, next);
+    } catch (error) {
+        return next(error);
     }
 }

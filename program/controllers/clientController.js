@@ -3,6 +3,11 @@ import { schemaCliente } from "../zodSchemas/clienteSchema.js";
 import { zodCheck } from "../middlewares/validation.js";
 import { logRegister } from "../services/logRegister.js";
 
+// O ID vem da URL (/:id) e prevalece sobre o que vier no corpo.
+function dadosComIdDaRota(req) {
+    return { ...req.body, id: Number(req.params.id) };
+}
+
 export async function createCliente(req, res, next) {
     try {
         const zodValidation = zodCheck(req.body, schemaCliente, null);
@@ -21,7 +26,7 @@ export async function createCliente(req, res, next) {
 
 export async function deleteCliente(req, res, next) {
     try {
-        const zodValidation = zodCheck(req.body, schemaCliente, "optional");
+        const zodValidation = zodCheck(dadosComIdDaRota(req), schemaCliente, "optional");
         
         if(zodValidation.success) {   
             const cliente = await clienteService.purge(zodValidation.data);
@@ -37,7 +42,7 @@ export async function deleteCliente(req, res, next) {
 
 export async function updateCliente(req, res, next) {
     try {
-        const zodValidation = zodCheck(req.body, schemaCliente, "optional");
+        const zodValidation = zodCheck(dadosComIdDaRota(req), schemaCliente, "optional");
         
         if(zodValidation.success) {   
             const cliente = await clienteService.update(zodValidation.data);
