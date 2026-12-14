@@ -1,0 +1,5 @@
+[2026-12-14T21:47:04.137Z] Error: O Uploadcare recusou o envio (HTTP 403).
+    at erro (/home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/services/armazenamentoFoto.js:12:26)
+    at enviarParaUploadcare (/home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/services/armazenamentoFoto.js:38:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+

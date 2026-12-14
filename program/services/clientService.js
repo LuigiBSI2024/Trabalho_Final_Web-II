@@ -4,7 +4,8 @@ import { Conflict } from "../exceptions/commonExceptions.js";
 const clientReturns = {
     id: true,
     nome: true,
-    telefone: true
+    telefone: true,
+    foto_perfil: true
 };
 
 async function businessLogicCheck(data) {
@@ -92,7 +93,7 @@ export async function update(data) {
         delete data.id; // Deleta o id do objeto para não causar erro no Prisma.
 
         if(data.telefone) {
-            dubiousData = await prisma.cliente.findUnique(
+            dubiousData = await prisma.cliente.findFirst(
                 {
                     where: {
                         telefone: data.telefone,

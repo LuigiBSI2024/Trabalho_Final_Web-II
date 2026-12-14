@@ -13,3 +13,6 @@ tests.env
 /generated/prisma
 # Vitest reports and artifacts
 .vitest/
+
+# Fotos salvas localmente em testes
+program/uploads/perfis/

@@ -3,6 +3,11 @@ import { schemaAgenda } from "../zodSchemas/agendaSchema.js";
 import { zodCheck } from "../middlewares/validation.js";
 import { logRegister } from "../services/logRegister.js";
 
+// O ID vem da URL (/:id) e prevalece sobre o que vier no corpo.
+function dadosComIdDaRota(req) {
+    return { ...req.body, id: Number(req.params.id) };
+}
+
 export async function createAgenda(req, res, next) {
     try {
         const zodValidation = zodCheck(req.body, schemaAgenda, null);
@@ -21,7 +26,7 @@ export async function createAgenda(req, res, next) {
 
 export async function deleteAgenda(req, res, next) {
     try {
-        const zodValidation = zodCheck(req.body, schemaAgenda, "optional");
+        const zodValidation = zodCheck(dadosComIdDaRota(req), schemaAgenda, "optional");
         
         if(zodValidation.success) {   
             const agenda = await agendaService.purge(zodValidation.data);
@@ -37,7 +42,7 @@ export async function deleteAgenda(req, res, next) {
 
 export async function updateAgenda(req, res, next) {
     try {
-        const zodValidation = zodCheck(req.body, schemaAgenda, "optional");
+        const zodValidation = zodCheck(dadosComIdDaRota(req), schemaAgenda, "optional");
         
         if(zodValidation.success) {   
             const agenda = await agendaService.update(zodValidation.data);

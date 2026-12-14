@@ -99,6 +99,12 @@ export async function create(data) {
         return check;
     }
 
+    dados.servicos = dados.servicos = {
+        connect: dados.servicos.map(
+            id => ({id})
+        )
+    }
+
     return prisma.agenda.create(
         {
             data: dados,
