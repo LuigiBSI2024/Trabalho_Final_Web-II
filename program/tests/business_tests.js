@@ -136,7 +136,7 @@ describe("4. Geral", () => {
     });
 
     // Falha conhecida: o controller de clientes lê req.body no GET e ignora a query string.
-    test.fails("4.1 - pesquisa parcial de cliente", async () => {
+    test("4.1 - pesquisa parcial de cliente", async () => {
         const res = await request(app).get("/api/clientes?nome=mar");
         expect(res.status).toBe(200);
         expect(res.body).toHaveLength(1);
