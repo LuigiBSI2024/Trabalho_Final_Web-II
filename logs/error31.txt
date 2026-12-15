@@ -1,5 +1,0 @@
-[2026-12-14T21:32:49.802Z] ConflictError: Já existe um administrador com este nome ou estabelecimento.
-    at create (/home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/services/administradorService.js:17:23)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at /home/qhorus/Área de trabalho/Trabalho_Final_Web-II-main/program/controllers/administradorController.js:16:41
-
